@@ -2,14 +2,12 @@
    Cookie Dreams · estructura compartida
    Barra de promociones, encabezado, pie de página, carrito y
    diálogos viven aquí para no repetirlos en cada página.
-   Para agregar o cambiar un enlace del menú, edita NAV.
    ========================================================= */
 (function () {
   'use strict';
 
   var page = document.body.getAttribute('data-page') || 'inicio';
 
-  // [clave, texto, enlace]
   var NAV = [
     ['menu', 'Menú', 'index.html#menu'],
     ['cajas', 'Cajas', 'index.html#cajas'],

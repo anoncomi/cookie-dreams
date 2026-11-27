@@ -1,29 +1,18 @@
-# Cookie Dreams · prototipo de tienda
+# Cookie Dreams
 
-Prototipo **no funcional** de una tienda de galletas ficticia. Simula todo el flujo (catálogo, caja personalizada, carrito, pago y seguimiento), pero no cobra ni envía nada. Todo es HTML, CSS y JavaScript: no necesita servidor.
+**Un antojo, un sueño dulce.**
 
-## Ver en tu computadora
-Abre `index.html` en el navegador (las demás páginas se abren desde el menú). (Las tipografías se cargan de Google Fonts, así que necesitas internet.)
+Cookie Dreams es una tienda en línea de galletas gourmet grandes, suaves y rellenas, horneadas a mano en lotes pequeños en la Sucursal Álamos, en Querétaro. El menú tiene 12 sabores, desde clásicos como Choco Chips y Red Velvet hasta Pistache Dream, Salted Caramel y S'mores, y se pueden pedir sueltos o en cajas de 3, 6 y 12 piezas armadas a gusto.
 
-## Publicar en GitHub Pages
-1. Crea un repositorio y sube todo el contenido de esta carpeta a la raíz.
-2. En el repositorio: **Settings → Pages → Build and deployment**.
-3. Elige **Deploy from a branch**, rama `main`, carpeta `/ (root)`, y guarda.
-4. En un minuto o dos tendrás la página en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
+## Qué encontrarás en el sitio
 
-## Páginas
-- `index.html`: inicio y todo lo de pedidos (menú, cajas, personaliza tu caja, carrito).
-- `nosotros.html`, `proceso.html`, `ingredientes.html`, `entregas.html`, `contacto.html`.
-- `js/shell.js`: encabezado, menú, pie de página, carrito y diálogos compartidos. Para cambiar un enlace del menú, edita `NAV` ahí.
+- **Menú y cajas:** sabores con ingredientes, alérgenos y tabla nutrimental, cajas con promociones y un armador de cajas personalizadas.
+- **Nosotros:** historia, misión, visión, valores y objetivos de la marca.
+- **Cómo las hacemos:** el proceso paso a paso, la cocina y el origen de la materia prima.
+- **Ingredientes y calidad:** información nutrimental, empaque y conservación.
+- **Entregas:** a domicilio en Querétaro capital, otros municipios de Querétaro y ciudades a menos de una hora, o recolección en la Sucursal Álamos.
+- **Contacto:** medios de contacto y preguntas frecuentes.
 
-## Dónde cambiar cosas
-- `js/data.js`: sabores, precios, nutrición, historia, zonas de entrega y mapa, textos legales, preguntas frecuentes.
-- `css/styles.css`: colores (variables al inicio), tipografías y animaciones.
-- `img/`: fotos. Mira `IMAGENES.md`.
-- `assets/logo.svg`: logotipo.
+---
 
-## Notas
-- El código de descuento de ejemplo es `DULCE10`.
-- La tabla nutrimental se calcula sola a partir de proteínas, grasas y carbohidratos de cada sabor; los sellos de "exceso" se calculan con esos mismos valores.
-- Los datos de tarjeta del pago simulado nunca se guardan.
-- Todos los datos (precios, ubicación, contacto, nutrición) son ficticios.
+*Cookie Dreams es una marca ficticia creada para un proyecto académico. Sus productos, precios y datos no son reales.*

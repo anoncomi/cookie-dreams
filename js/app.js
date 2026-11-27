@@ -288,7 +288,7 @@
     return `<article class="cc tilt" data-id="${c.id}" data-cat="${c.cat.join(' ')}" style="--cbg:${c.bg}">
       <div class="cc-media">
         ${c.id === WEEK_COOKIE.id ? '<span class="badge">Esta semana</span>' : ''}
-        <div class="ph-art">${cookieSVG(c)}<span class="ph-name">img/cookie-${c.id}.jpg</span></div>
+        <div class="ph-art">${cookieSVG(c)}</div>
         ${imgTag(cookieImg(c), c.name)}
         <div class="cc-info">
           <h4>Lleva</h4>
@@ -747,7 +747,7 @@
     // marcadores de las figuras de relleno
     $$('.ph[data-art]').forEach((fig) => {
       const art = $('.ph-art', fig); const img = $('img', fig); const kind = fig.dataset.art;
-      art.innerHTML = figureArt(kind) + (img ? `<span class="ph-name">${img.getAttribute('src')}</span>` : '');
+      art.innerHTML = figureArt(kind);
     });
     if (has('#catalog')) renderCatalog();
     if (has('#boxes')) renderBoxes();

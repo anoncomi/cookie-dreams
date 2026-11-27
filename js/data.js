@@ -1,8 +1,4 @@
-/* =========================================================
-   Cookie Dreams · datos de la tienda
-   Nutrición: n = [proteína, grasa, grasa sat., carbohidratos,
-   azúcares, fibra, sodio mg] por galleta. Las kcal se calculan.
-   ========================================================= */
+/* Cookie Dreams · datos de la tienda */
 
 const BASE_ING_START = ['Harina de trigo', 'Mantequilla', 'Azúcar mascabado', 'Azúcar'];
 const BASE_ING_END = ['Huevo', 'Extracto de vainilla', 'Polvo para hornear', 'Bicarbonato de sodio', 'Sal'];
