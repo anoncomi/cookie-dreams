@@ -12,55 +12,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-
-<!-- Forma de insignia del logo, usada como máscara de imágenes -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <clipPath id="scallop" clipPathUnits="objectBoundingBox">
-      <path transform="scale(0.0014085) translate(-55 -20)" d="M314.47,683.68C287.975,680.856 258.198,699.712 222.669,682.161C187.012,664.547 186.664,626.937 173.055,609.842C156.016,588.441 113.21,594.157 93.841,556.32C79.391,528.092 81.483,504.827 89.257,479.425C98.88,447.977 92.231,447.056 75.067,424.834C38.081,376.95 60.266,324.126 87.145,302.071C124.29,271.593 102.642,261.802 106.321,224.483C112.679,159.974 161.05,154.128 181.578,147.763C210.602,138.765 205.662,116.005 222.986,94.885C255.645,55.071 293.673,69.847 311.534,71.042C344.535,73.25 351.76,39.356 392.566,32.923C441.769,25.167 466.805,58.703 475.678,65.243C497.282,81.164 536.057,57.332 570.193,81.916C603.122,105.631 595.694,126.813 611.649,141.333C629.352,157.442 668.234,150.611 690.127,194.686C714.653,244.058 675.953,266.893 715.07,299.98C755.587,334.25 757.985,384.911 731.14,423.251C713.093,449.028 713.475,451.326 722.405,481.528C748.525,569.873 671.613,591.077 668.412,592.24C622.288,608.999 641.957,628.393 617.047,660.161C582.019,704.833 528.902,686.195 522.42,684.872C484.641,677.159 478.051,698.672 449.268,715.095C431.975,724.961 404.177,728.675 386.45,724.712C346.107,715.695 345.311,691.075 314.47,683.68Z"/>
-    </clipPath>
-  </defs>
-</svg>
-
-<a class="skip" href="#main">Saltar al contenido</a>
-
-<div class="promo-bar" id="promoBar">
-  <div class="promo-track" aria-label="Primera compra con 10 % de descuento con el código DULCE10">
-    <span>Primera compra: 10 % con el código <b>DULCE10</b></span><span class="dot"></span>
-    <span>Un sabor destacado cada semana</span><span class="dot"></span>
-    <span>Mismo día en Querétaro si pides antes de las 14:00</span><span class="dot"></span>
-    <span>Primera compra: 10 % con el código <b>DULCE10</b></span><span class="dot"></span>
-    <span>Un sabor destacado cada semana</span><span class="dot"></span>
-    <span>Mismo día en Querétaro si pides antes de las 14:00</span><span class="dot"></span>
-  </div>
-</div>
-
-<header class="site-header" id="top">
-  <a class="brand" href="#inicio" aria-label="Cookie Dreams, inicio">
-    <img src="assets/logo.svg" alt="" width="56" height="52">
-    <span class="brand-name">Cookie Dreams</span>
-  </a>
-  <nav class="nav" id="nav" aria-label="Principal">
-    <a href="#menu">Menú</a>
-    <a href="#cajas">Cajas</a>
-    <a href="#nosotros">Nosotros</a>
-    <a href="#proceso">Cómo las hacemos</a>
-    <a href="#ingredientes">Ingredientes</a>
-    <a href="#entregas">Entregas</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
-  <div class="header-actions">
-    <button class="cart-btn" id="cartBtn" aria-label="Abrir carrito">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 10.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
-      <span class="cart-count" id="cartCount">0</span>
-    </button>
-    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
-  </div>
-</header>
+<body data-page="inicio">
+<script src="js/shell.js"></script>
 
 <main id="main">
-
 <!-- ============ INICIO ============ -->
 <section class="hero" id="inicio" style="--bg:var(--cream)">
   <div class="hero-sprinkles" aria-hidden="true"></div>
@@ -81,7 +36,9 @@
     </button>
   </div>
   <div class="hero-visual">
+    <div class="blob-back b2" aria-hidden="true"></div>
     <div class="blob-back" aria-hidden="true"></div>
+    <div class="orbit" aria-hidden="true"></div>
     <figure class="media scallop hero-frame ph" data-art="hero">
       <div class="ph-art" aria-hidden="true"></div>
       <img src="img/hero.jpg" alt="Galleta gourmet partida con el relleno escurriendo" onerror="this.remove()">
@@ -89,12 +46,15 @@
     <svg class="spin-badge" viewBox="0 0 200 200" aria-hidden="true">
       <defs><path id="circ" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
       <circle cx="100" cy="100" r="98" fill="#F297AC"/>
-      <text><textPath href="#circ" startOffset="0">hechas a mano · lotes pequeños · gourmet cookies · hechas a mano ·</textPath></text>
+      <text textLength="472" lengthAdjust="spacing"><textPath href="#circ" startOffset="0" textLength="472" lengthAdjust="spacing">hechas a mano · lotes pequeños · gourmet cookies ·</textPath></text>
       <g transform="translate(100 100)"><circle r="38" fill="#FDEDE4"/><path d="M0 14c-18-12-24-22-24-30a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 8-6 18-24 30Z" fill="#6F403B"/></g>
     </svg>
     <div class="float float-1" data-depth="26" aria-hidden="true"></div>
     <div class="float float-2" data-depth="-18" aria-hidden="true"></div>
     <div class="float float-3" data-depth="14" aria-hidden="true"></div>
+    <div class="float float-4" data-depth="-24" aria-hidden="true"></div>
+    <div class="float float-5" data-depth="20" aria-hidden="true"></div>
+    <div class="float float-6" data-depth="-14" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -179,261 +139,23 @@
   </div>
 </div>
 
-<!-- ============ NOSOTROS ============ -->
-<section class="section" id="nosotros" style="--bg:var(--blush)">
-  <div class="wrap">
-    <div class="about-top">
-      <div class="sec-head left">
-        <h2>Nosotros</h2>
-        <p>Cookie Dreams nace como una idea de emprendimiento: vender galletas gourmet en una tienda en línea. La inspiración llega de la repostería moderna, con galletas grandes, rellenas y de sabores originales.</p>
-        <p>Queremos ofrecer algo más que una galleta: una experiencia dulce, creativa y accesible, donde cada persona elige sus sabores desde casa.</p>
-        <dl class="facts">
-          <div><dt>Origen</dt><dd>México</dd></div>
-          <div><dt>Concepto</dt><dd>Repostería gourmet y comercio electrónico</dd></div>
-          <div><dt>Producción</dt><dd>Artesanal, en pequeños lotes, solo por internet</dd></div>
-        </dl>
-      </div>
-      <figure class="media scallop story-frame ph" data-art="story">
-        <div class="ph-art" aria-hidden="true"></div>
-        <img src="img/historia.jpg" alt="Manos amasando galletas en la cocina" onerror="this.remove()">
-      </figure>
-    </div>
-
-    <h3 class="sub">Nuestra historia</h3>
-    <ol class="timeline" id="timeline"></ol>
-
-    <div class="mv">
-      <article class="mv-card" style="--c:var(--pink)">
-        <h3>Misión</h3>
-        <p>Ofrecer galletas gourmet de excelente calidad, con sabores originales, ingredientes seleccionados y presentaciones atractivas, brindando una experiencia de compra fácil, rápida y agradable a través de nuestra tienda en línea.</p>
-      </article>
-      <article class="mv-card" style="--c:var(--lila)">
-        <h3>Visión</h3>
-        <p>Convertirnos en una marca reconocida de galletas gourmet en México, destacando por nuestra creatividad, variedad de sabores y calidad, hasta tener presencia en diferentes ciudades del país.</p>
-      </article>
-    </div>
-
-    <h3 class="sub">Valores</h3>
-    <div class="values" id="values"></div>
-
-    <h3 class="sub">Objetivos</h3>
-    <p class="goal-general">Crear una tienda online de galletas gourmet que ofrezca variedad de sabores, productos atractivos y una experiencia de compra sencilla.</p>
-    <div class="goals" id="goals"></div>
-  </div>
-</section>
-
-<!-- ============ PROCESO ============ -->
-<section class="section" id="proceso" style="--bg:var(--cream)">
+<!-- ============ EXPLORA ============ -->
+<section class="section" id="explora" style="--bg:var(--blush)">
   <div class="wrap">
     <div class="sec-head">
-      <h2>De los ingredientes a tu caja</h2>
-      <p>Así se hace cada galleta, paso por paso. Desliza o usa las flechas.</p>
+      <h2>Conoce Cookie Dreams</h2>
+      <p>Quiénes somos, cómo hacemos cada galleta y cómo llegan a ti.</p>
     </div>
-  </div>
-  <div class="steps-wrap">
-    <div class="steps" id="steps" tabindex="0" aria-label="Pasos de elaboración"></div>
-  </div>
-  <div class="wrap steps-ctrl">
-    <div class="steps-bar" aria-hidden="true"><i id="stepsBar"></i></div>
-    <div class="steps-btns">
-      <button class="round-btn" id="stepPrev" aria-label="Paso anterior">←</button>
-      <button class="round-btn" id="stepNext" aria-label="Paso siguiente">→</button>
-    </div>
-  </div>
-  <div class="wrap shop-wrap">
-    <div class="sec-head left">
-      <h3 class="sub nm">Nuestra cocina</h3>
-      <p>Pocas herramientas, bien cuidadas. Toca los puntos de la foto para ver qué hace cada una.</p>
-    </div>
-    <figure class="media rect hotfig ph" id="figShop" data-art="shop">
-      <div class="ph-art" aria-hidden="true"></div>
-      <img src="img/cocina.jpg" alt="Cocina de Cookie Dreams con horno, batidora y charolas" onerror="this.remove()">
-    </figure>
-  </div>
-</section>
-
-<!-- ============ MATERIA PRIMA ============ -->
-<section class="section" id="materia" style="--bg:var(--mint)">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Materia prima</h2>
-      <p>De dónde viene cada ingrediente y qué tan lejos está de nuestra cocina. Entre más cerca, más fresco.</p>
-    </div>
-    <div class="sourcing" id="sourcing"></div>
-  </div>
-</section>
-
-<!-- ============ INGREDIENTES Y NUTRICIÓN ============ -->
-<section class="section" id="ingredientes" style="--bg:var(--cream)">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Ingredientes e información nutrimental</h2>
-      <p>Elige un sabor y consulta qué lleva, sus alérgenos y su tabla nutrimental. Los valores son aproximados por galleta.</p>
-    </div>
-    <div class="pick-wrap">
-      <button class="round-btn pick-arrow" id="pickPrev" type="button" aria-label="Sabores anteriores">←</button>
-      <div class="nutri-pick" id="nutriPick" role="tablist" aria-label="Elegir sabor"></div>
-      <button class="round-btn pick-arrow" id="pickNext" type="button" aria-label="Más sabores">→</button>
-    </div>
-    <div class="nutri-stage" id="nutriStage"></div>
-
-    <div class="cols-2">
-      <figure class="media scallop anat-frame ph hotfig" id="figAnat" data-art="anat">
-        <div class="ph-art" aria-hidden="true"></div>
-        <img src="img/anatomia.jpg" alt="Galleta partida que muestra la masa y el relleno" onerror="this.remove()">
-      </figure>
-      <div class="anat-copy">
-        <h3 class="sub nm">Por dentro de una galleta</h3>
-        <p>Cada galleta tiene tres capas pensadas para convivir: borde dorado, centro suave y un relleno que sorprende. Toca los puntos de la foto.</p>
-        <div class="stat-row">
-          <div><strong data-count="140">0</strong><span>g de masa cruda</span></div>
-          <div><strong data-count="120">0</strong><span>g, peso promedio ya horneada</span></div>
-          <div><strong data-count="25">0</strong><span>g de relleno en las rellenas</span></div>
-        </div>
-      </div>
+    <div class="explore">
+      <a class="xc tilt" href="nosotros.html" style="--c:var(--butter)"><div class="xc-art" data-cookie="birthday-cake"></div><h3>Nosotros</h3><p>La idea, la historia, la misión y los valores.</p></a>
+      <a class="xc tilt" href="proceso.html" style="--c:var(--mint)"><div class="xc-art" data-cookie="choco-chips"></div><h3>Cómo las hacemos</h3><p>Del ingrediente a tu caja, paso a paso.</p></a>
+      <a class="xc tilt" href="ingredientes.html" style="--c:var(--lila)"><div class="xc-art" data-cookie="pistache-dream"></div><h3>Ingredientes</h3><p>Qué lleva cada sabor, alérgenos y tabla nutrimental.</p></a>
+      <a class="xc tilt" href="entregas.html" style="--c:var(--cream)"><div class="xc-art" data-cookie="red-velvet"></div><h3>Entregas</h3><p>Dónde entregamos, cuánto cuesta y cuánto tardamos.</p></a>
     </div>
   </div>
 </section>
 
-<!-- ============ CALIDAD Y EMPAQUE ============ -->
-<section class="section" id="calidad" style="--bg:var(--blush)">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Calidad y empaque</h2>
-      <p>Ofrecemos galletas con buen sabor, textura suave y rellenos cremosos, y las protegemos para que lleguen como salieron del horno.</p>
-    </div>
-    <div class="quality" id="quality"></div>
-
-    <div class="cols-2 pack">
-      <div class="pack-copy">
-        <h3 class="sub nm">Empaque y presentación</h3>
-        <ul class="checks">
-          <li><b>Cajas individuales</b> para proteger cada galleta.</li>
-          <li><b>Cajas de 3, 6 y 12 piezas</b> para pedidos familiares y regalos.</li>
-          <li><b>Bolsas de papel</b> para pedidos pequeños.</li>
-          <li><b>Papel grado alimenticio</b> para separar y proteger.</li>
-          <li><b>Etiquetas personalizadas</b> con logotipo, sabor, ingredientes y alérgenos.</li>
-        </ul>
-        <p class="small">Colores pastel (rosa, crema y lila) con el logotipo de Cookie Dreams. Cartón y papel aptos para contacto con alimentos, resistentes y reciclables cuando es posible.</p>
-      </div>
-      <figure class="media scallop pack-frame ph hotfig" id="figPack" data-art="pack">
-        <div class="ph-art" aria-hidden="true"></div>
-        <img src="img/empaque.jpg" alt="Caja de galletas Cookie Dreams con etiqueta y papel" onerror="this.remove()">
-      </figure>
-    </div>
-
-    <div class="storage">
-      <h3 class="sub nm">Conservación</h3>
-      <ul id="storageList"></ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ENTREGAS ============ -->
-<section class="section" id="entregas" style="--bg:var(--cream)">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Entregas y ubicación</h2>
-      <p>Hornos en Querétaro, entregas desde la puerta de tu casa hasta la de tu oficina. Elige una zona y mira cuánto tardamos.</p>
-    </div>
-    <div class="deliver">
-      <div class="zones" id="zones" role="radiogroup" aria-label="Zona de entrega"></div>
-      <div class="map-card">
-        <div class="map" id="map"></div>
-        <p class="map-hint" id="mapHint">Toca una ciudad para ver su zona.</p>
-      </div>
-    </div>
-
-    <div class="where">
-      <article class="where-card">
-        <h3>¿Por qué Querétaro?</h3>
-        <ul class="why">
-          <li><b>Lácteos a la mano.</b> La cuenca lechera queda a unos 65 km. La mantequilla y el queso crema llegan frescos.</li>
-          <li><b>Al centro del país.</b> A 3 horas de CDMX por la autopista 57 y a 2 horas de León y San Luis Potosí.</li>
-          <li><b>Clima seco y templado.</b> Menos humedad, así la masa se comporta igual en cada lote.</li>
-          <li><b>Comunidad de cocineras y cocineros.</b> Escuelas de gastronomía y proveedores de repostería cerca.</li>
-        </ul>
-      </article>
-      <article class="where-card" style="--c:var(--lila)">
-        <h3>Recolección</h3>
-        <p><b>Sucursal Obrador</b><br>Colonia Obrador, Querétaro, Qro.</p>
-        <p>Lunes a sábado, de 10:00 a 19:00. Avisamos por WhatsApp cuando tu pedido esté listo.</p>
-        <h3 class="mt">Condiciones</h3>
-        <ul class="plain">
-          <li>Alguien debe recibir el pedido. Si no hay nadie, intentamos una segunda entrega.</li>
-          <li>Entregas de lunes a sábado.</li>
-          <li>Tendrás seguimiento del pedido paso a paso.</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONTACTO ============ -->
-<section class="section" id="contacto" style="--bg:var(--lila-soft)">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Contacto y atención</h2>
-      <p>Escríbenos para pedidos grandes, regalos o dudas. Respondemos de lunes a sábado, de 10:00 a 19:00.</p>
-    </div>
-    <div class="contact">
-      <div class="contact-info">
-        <a class="contact-line" href="#"><b>WhatsApp</b><span>+52 442 000 0000</span></a>
-        <a class="contact-line" href="#"><b>Correo</b><span>hola@cookiedreams.example</span></a>
-        <a class="contact-line" href="#"><b>Instagram</b><span>@cookiedreams</span></a>
-        <a class="contact-line" href="#"><b>TikTok</b><span>@cookiedreams</span></a>
-        <form class="contact-form" id="contactForm">
-          <label class="field"><span>Nombre</span><input name="n" required autocomplete="off"></label>
-          <label class="field"><span>Mensaje</span><textarea name="m" rows="3" required></textarea></label>
-          <button class="btn btn-primary" type="submit">Enviar mensaje</button>
-        </form>
-      </div>
-      <div class="faq" id="faq"></div>
-    </div>
-  </div>
-</section>
 </main>
-
-<footer class="footer">
-  <div class="footer-in">
-    <img src="assets/logo.svg" alt="Cookie Dreams" width="120" height="113">
-    <div>
-      <p class="tag">Un antojo, un sueño dulce.</p>
-      <p class="small">Proyecto académico. Marca, productos y datos ficticios.</p>
-    </div>
-    <ul class="legal-links">
-      <li><button data-legal="privacidad">Aviso de privacidad</button></li>
-      <li><button data-legal="terminos">Términos y condiciones</button></li>
-      <li><button data-legal="cambios">Cambios y cancelaciones</button></li>
-      <li><button data-legal="envios">Envíos y devoluciones</button></li>
-    </ul>
-  </div>
-</footer>
-
-<!-- ============ CARRITO ============ -->
-<div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Carrito" aria-hidden="true">
-  <div class="drawer-head">
-    <h2>Tu carrito</h2>
-    <button class="round-btn" id="drawerClose" aria-label="Cerrar carrito">✕</button>
-  </div>
-  <div class="drawer-body" id="cartBody"></div>
-  <div class="drawer-foot" id="cartFoot"></div>
-</aside>
-
-<!-- ============ DIÁLOGOS ============ -->
-<dialog class="dlg" id="dlgNutri" aria-label="Información del sabor"><div class="dlg-in"><button class="dlg-x round-btn" data-close aria-label="Cerrar">✕</button><div id="dlgNutriBody"></div></div></dialog>
-<dialog class="dlg" id="dlgLegal" aria-label="Información legal"><div class="dlg-in"><button class="dlg-x round-btn" data-close aria-label="Cerrar">✕</button><div id="dlgLegalBody"></div></div></dialog>
-<dialog class="dlg dlg-wide" id="dlgCheckout" aria-label="Finalizar pedido"><div class="dlg-in"><button class="dlg-x round-btn" data-close aria-label="Cerrar">✕</button><div id="checkoutBody"></div></div></dialog>
-
-<!-- Cuadro de información sobre imágenes -->
-<div class="pop" id="pop" role="dialog" aria-live="polite" hidden>
-  <button class="pop-x" aria-label="Cerrar">✕</button>
-  <h4 id="popT"></h4>
-  <p id="popD"></p>
-</div>
-
-<div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>

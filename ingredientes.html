@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingredientes y calidad · Cookie Dreams</title>
+<meta name="description" content="Ingredientes, alérgenos, tabla nutrimental, calidad, empaque y conservación de cada galleta Cookie Dreams.">
+<meta name="theme-color" content="#F297AC">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="ingredientes">
+<script src="js/shell.js"></script>
+
+<main id="main">
+<section class="page-hero" style="--bg:var(--mint)">
+  <div class="pf pf-1" data-cookie="pistache-dream" aria-hidden="true"></div>
+  <div class="pf pf-2" data-cookie="white-macadamia" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 class="wob" aria-label="Ingredientes">Ingredientes</h1>
+    <p class="lede">Qué lleva cada galleta, cuáles son sus alérgenos y cómo las cuidamos hasta que llegan a ti.</p>
+  </div>
+</section>
+
+<section class="section" id="ingredientes" style="--bg:var(--cream)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ingredientes e información nutrimental</h2>
+      <p>Elige un sabor y consulta qué lleva, sus alérgenos y su tabla nutrimental. Los valores son aproximados por galleta.</p>
+    </div>
+    <div class="pick-wrap">
+      <button class="round-btn pick-arrow" id="pickPrev" type="button" aria-label="Sabores anteriores">←</button>
+      <div class="nutri-pick" id="nutriPick" role="tablist" aria-label="Elegir sabor"></div>
+      <button class="round-btn pick-arrow" id="pickNext" type="button" aria-label="Más sabores">→</button>
+    </div>
+    <div class="nutri-stage" id="nutriStage"></div>
+  </div>
+</section>
+
+<section class="section" id="anatomia" style="--bg:var(--blush)">
+  <div class="wrap">
+    <div class="cols-2">
+      <figure class="media scallop anat-frame ph hotfig" id="figAnat" data-art="anat">
+        <div class="ph-art" aria-hidden="true"></div>
+        <img src="img/anatomia.jpg" alt="Galleta partida que muestra la masa y el relleno" onerror="this.remove()">
+      </figure>
+      <div class="anat-copy">
+        <h2 class="sub nm">Por dentro de una galleta</h2>
+        <p>Cada galleta tiene tres capas pensadas para convivir: borde dorado, centro suave y un relleno que sorprende. Toca los puntos de la foto.</p>
+        <div class="stat-row">
+          <div><strong data-count="140">0</strong><span>g de masa cruda</span></div>
+          <div><strong data-count="120">0</strong><span>g, peso promedio ya horneada</span></div>
+          <div><strong data-count="25">0</strong><span>g de relleno en las rellenas</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="calidad" style="--bg:var(--cream)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Calidad</h2>
+      <p>Ofrecemos galletas con buen sabor, textura suave y rellenos cremosos. Estas son las cuatro reglas con las que trabajamos.</p>
+    </div>
+    <div class="quality" id="quality"></div>
+  </div>
+</section>
+
+<section class="section" id="empaque" style="--bg:var(--lila-soft)">
+  <div class="wrap">
+    <div class="cols-2 pack">
+      <div class="pack-copy">
+        <h2 class="sub nm">Empaque y presentación</h2>
+        <ul class="checks">
+          <li><b>Cajas individuales</b> para proteger cada galleta.</li>
+          <li><b>Cajas de 3, 6 y 12 piezas</b> para pedidos familiares y regalos.</li>
+          <li><b>Bolsas de papel</b> para pedidos pequeños.</li>
+          <li><b>Papel grado alimenticio</b> para separar y proteger.</li>
+          <li><b>Etiquetas personalizadas</b> con logotipo, sabor, ingredientes y alérgenos.</li>
+        </ul>
+        <p class="small">Colores pastel (rosa, crema y lila) con el logotipo de Cookie Dreams. Cartón y papel aptos para contacto con alimentos, resistentes y reciclables cuando es posible.</p>
+      </div>
+      <figure class="media scallop pack-frame ph hotfig" id="figPack" data-art="pack">
+        <div class="ph-art" aria-hidden="true"></div>
+        <img src="img/empaque.jpg" alt="Caja de galletas Cookie Dreams con etiqueta y papel" onerror="this.remove()">
+      </figure>
+    </div>
+
+    <div class="storage">
+      <h3 class="sub nm">Conservación</h3>
+      <ul id="storageList"></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entregas y ubicación · Cookie Dreams</title>
+<meta name="description" content="Zonas, costos y tiempos de entrega de Cookie Dreams en Querétaro y ciudades cercanas. Sucursal Álamos.">
+<meta name="theme-color" content="#F297AC">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="entregas">
+<script src="js/shell.js"></script>
+
+<main id="main">
+<section class="page-hero" style="--bg:var(--lila-soft)">
+  <div class="pf pf-1" data-cookie="red-velvet" aria-hidden="true"></div>
+  <div class="pf pf-2" data-cookie="dulce-de-leche" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 class="wob" aria-label="Entregas">Entregas</h1>
+    <p class="lede">Entregamos en Querétaro y en ciudades a menos de una hora. Elige una zona y mira cuánto tardamos.</p>
+  </div>
+</section>
+
+<section class="section" id="entregas" style="--bg:var(--cream)">
+  <div class="wrap">
+    <div class="deliver">
+      <div class="zones" id="zones" role="radiogroup" aria-label="Zona de entrega"></div>
+      <div class="map-card">
+        <div class="map" id="map"></div>
+        <p class="map-hint" id="mapHint">Toca una ciudad para ver su zona.</p>
+      </div>
+    </div>
+    <p class="small zone-note">La zona que elijas aquí se usa también en tu carrito. Si tu dirección queda fuera de estas zonas, escríbenos y vemos si podemos llegar.</p>
+  </div>
+</section>
+
+<section class="section" id="ubicacion" style="--bg:var(--blush)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Dónde estamos</h2>
+      <p>Una sucursal pequeña en Querétaro, donde se hornea todo.</p>
+    </div>
+    <div class="where">
+      <article class="where-card">
+        <h3>¿Por qué Querétaro?</h3>
+        <ul class="why">
+          <li><b>Lácteos a la mano.</b> La cuenca lechera queda a unos 65 km. La mantequilla y el queso crema llegan frescos.</li>
+          <li><b>Bien conectada.</b> La autopista 57 y la carretera a Celaya traen ingredientes del Bajío en menos de una hora.</li>
+          <li><b>Clima seco y templado.</b> Menos humedad, así la masa se comporta igual en cada lote.</li>
+          <li><b>Comunidad de cocineras y cocineros.</b> Escuelas de gastronomía y proveedores de repostería cerca.</li>
+        </ul>
+      </article>
+      <article class="where-card" style="--c:var(--lila)">
+        <h3>Recolección</h3>
+        <p><b>Sucursal Álamos</b><br>Álamos 3ra Sección, Querétaro, Qro.</p>
+        <p>Lunes a sábado, de 10:00 a 19:00. Avisamos por WhatsApp cuando tu pedido esté listo.</p>
+        <h3 class="mt">Condiciones</h3>
+        <ul class="plain">
+          <li>Alguien debe recibir el pedido. Si no hay nadie, intentamos una segunda entrega.</li>
+          <li>Entregas de lunes a sábado.</li>
+          <li>Tendrás seguimiento del pedido paso a paso.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

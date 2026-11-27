@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo las hacemos · Cookie Dreams</title>
+<meta name="description" content="El proceso de elaboración de Cookie Dreams, desde la materia prima hasta tu caja.">
+<meta name="theme-color" content="#F297AC">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="proceso">
+<script src="js/shell.js"></script>
+
+<main id="main">
+<section class="page-hero" style="--bg:var(--butter)">
+  <div class="pf pf-1" data-cookie="choco-chips" aria-hidden="true"></div>
+  <div class="pf pf-2" data-cookie="salted-caramel" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 class="wob" aria-label="Cómo las hacemos">Cómo las hacemos</h1>
+    <p class="lede">Cada galleta se hace desde cero, en lotes pequeños y con ingredientes que sabemos de dónde vienen.</p>
+  </div>
+</section>
+
+<section class="section" id="proceso" style="--bg:var(--cream)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>De los ingredientes a tu caja</h2>
+      <p>Así se hace cada galleta, paso por paso. Desliza o usa las flechas.</p>
+    </div>
+  </div>
+  <div class="steps-wrap">
+    <div class="steps" id="steps" tabindex="0" aria-label="Pasos de elaboración"></div>
+  </div>
+  <div class="wrap steps-ctrl">
+    <div class="steps-bar" aria-hidden="true"><i id="stepsBar"></i></div>
+    <div class="steps-btns">
+      <button class="round-btn" id="stepPrev" aria-label="Paso anterior">←</button>
+      <button class="round-btn" id="stepNext" aria-label="Paso siguiente">→</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cocina" style="--bg:var(--blush)">
+  <div class="wrap">
+    <div class="cols-2 shop">
+      <div class="shop-copy">
+        <h2 class="sub nm">Nuestra cocina</h2>
+        <p>Pocas herramientas, bien cuidadas: un horno de convección, una batidora, una báscula digital y charolas que no se mezclan con otros productos. Toca los puntos de la foto para ver qué hace cada una.</p>
+        <p class="small">Cada lote se hornea en la Sucursal Álamos, en Querétaro.</p>
+      </div>
+      <figure class="media rect hotfig ph" id="figShop" data-art="shop">
+        <div class="ph-art" aria-hidden="true"></div>
+        <img src="img/cocina.jpg" alt="Cocina de Cookie Dreams con horno, batidora y charolas" onerror="this.remove()">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="materia" style="--bg:var(--mint)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Materia prima</h2>
+      <p>De dónde viene cada ingrediente y qué tan lejos está de nuestra cocina. Entre más cerca, más fresco.</p>
+    </div>
+    <div class="sourcing" id="sourcing"></div>
+  </div>
+</section>
+
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

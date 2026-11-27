@@ -80,15 +80,15 @@
   /* Íconos de los pasos del proceso */
   const IC = (body) => `<svg viewBox="0 0 64 64" fill="none" stroke="#6F403B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
   const ICONS = {
-    scale: IC('<rect x="8" y="26" width="48" height="26" rx="8" fill="#fff"/><path d="M18 26a14 14 0 0 1 28 0" fill="#FDD3DB"/><path d="M32 26l5-8"/><circle cx="32" cy="40" r="3" fill="#F297AC"/>'),
+    scale: IC('<rect x="8" y="26" width="48" height="26" rx="8" fill="#fff"/><path d="M18 26a14 14 0 0 1 28 0" fill="#FDD3DB"/><path class="nd" d="M32 26l5-8"/><circle class="dotp" cx="32" cy="40" r="3" fill="#F297AC"/>'),
     whisk: IC('<path d="M32 6v18"/><path d="M32 24c-14 4-14 30 0 34 14-4 14-30 0-34z" fill="#fff"/><path d="M32 24c-6 8-6 24 0 34M32 24c6 8 6 24 0 34" stroke="#F297AC"/>'),
-    bowl: IC('<path d="M8 28h48c0 16-10 26-24 26S8 44 8 28z" fill="#CDBBF3"/><path d="M14 28c2-8 8-12 18-12s16 4 18 12" fill="#FDEDE4"/><path d="M46 12l10-6"/>'),
+    bowl: IC('<path d="M8 28h48c0 16-10 26-24 26S8 44 8 28z" fill="#CDBBF3"/><path d="M14 28c2-8 8-12 18-12s16 4 18 12" fill="#FDEDE4"/><path class="spoon" d="M46 12l10-6"/>'),
     snow: IC('<path d="M32 6v52M9.5 19l45 26M9.5 45l45-26" stroke="#7B5FC6"/><path d="M26 10l6 5 6-5M26 54l6-5 6 5" stroke="#7B5FC6"/>'),
     scoop: IC('<path d="M14 30a18 18 0 0 1 36 0z" fill="#E7B07A"/><path d="M14 30h36l-4 6H18z" fill="#fff"/><path d="M32 36v20"/><circle cx="24" cy="22" r="2.5" fill="#5A2E22"/><circle cx="37" cy="19" r="2.5" fill="#5A2E22"/>'),
-    oven: IC('<rect x="8" y="10" width="48" height="46" rx="8" fill="#fff"/><rect x="15" y="26" width="34" height="22" rx="5" fill="#FBBFCB"/><circle cx="18" cy="18" r="2.5" fill="#F297AC"/><circle cx="28" cy="18" r="2.5" fill="#F297AC"/><path d="M22 36c4-5 8 5 12 0s6-2 8 0" stroke="#fff"/>'),
-    rack: IC('<rect x="8" y="22" width="48" height="26" rx="4" fill="#fff"/><path d="M8 30h48M8 40h48M20 22v26M32 22v26M44 22v26"/><circle cx="22" cy="17" r="7" fill="#E7B07A"/><circle cx="40" cy="17" r="7" fill="#EBD2B0"/>'),
-    box: IC('<path d="M8 24h48l-4 28H12z" fill="#F9B9C7"/><rect x="6" y="14" width="52" height="12" rx="5" fill="#fff"/><path d="M32 14v38" stroke="#CDBBF3"/><path d="M32 40c-6-4-8-8-5-10 2-1 4 0 5 2 1-2 3-3 5-2 3 2 1 6-5 10z" fill="#6F403B" stroke="none"/>'),
-    truck: IC('<rect x="4" y="16" width="34" height="26" rx="5" fill="#fff"/><path d="M38 24h12l8 10v8H38z" fill="#BDE8D3"/><circle cx="16" cy="46" r="6" fill="#F297AC"/><circle cx="48" cy="46" r="6" fill="#F297AC"/><path d="M12 28h16" stroke="#F297AC"/>')
+    oven: IC('<rect x="8" y="10" width="48" height="46" rx="8" fill="#fff"/><rect class="win" x="15" y="26" width="34" height="22" rx="5" fill="#FBBFCB"/><circle class="knob k1" cx="18" cy="18" r="2.5" fill="#F297AC"/><circle class="knob k2" cx="28" cy="18" r="2.5" fill="#F297AC"/><path class="heat" d="M22 36c4-5 8 5 12 0s6-2 8 0" stroke="#fff"/>'),
+    rack: IC('<rect x="8" y="22" width="48" height="26" rx="4" fill="#fff"/><path d="M8 30h48M8 40h48M20 22v26M32 22v26M44 22v26"/><circle class="ck1" cx="22" cy="17" r="7" fill="#E7B07A"/><circle class="ck2" cx="40" cy="17" r="7" fill="#EBD2B0"/>'),
+    box: IC('<path d="M8 24h48l-4 28H12z" fill="#F9B9C7"/><rect class="lid" x="6" y="14" width="52" height="12" rx="5" fill="#fff"/><path d="M32 14v38" stroke="#CDBBF3"/><path class="heart" d="M32 40c-6-4-8-8-5-10 2-1 4 0 5 2 1-2 3-3 5-2 3 2 1 6-5 10z" fill="#6F403B" stroke="none"/>'),
+    truck: IC('<rect x="4" y="16" width="34" height="26" rx="5" fill="#fff"/><path d="M38 24h12l8 10v8H38z" fill="#BDE8D3"/><circle cx="16" cy="46" r="6" fill="#F297AC"/><circle cx="48" cy="46" r="6" fill="#F297AC"/><path d="M12 28h16" stroke="#F297AC"/><path class="spd" d="M0 24h-6M2 32h-8" stroke="#CDBBF3"/>')
   };
 
   /* Imágenes de relleno de las figuras grandes */
@@ -200,6 +200,7 @@
   try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { cart = []; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) { /* sin almacenamiento */ } };
   const ship = { zone: 'local' };
+  try { const z = localStorage.getItem('cd-zone'); if (z && ZONES.some((x) => x.id === z)) ship.zone = z; } catch (e) { /* sin almacenamiento */ }
   let promoOn = false;
 
   function totals() {
@@ -248,7 +249,7 @@
     $('#cartCount').textContent = cartCount();
     const body = $('#cartBody'); const foot = $('#cartFoot');
     if (!cart.length) {
-      body.innerHTML = `<div class="empty"><svg viewBox="0 0 200 200" aria-hidden="true">${cookieInner(COOKIES[0])}</svg><h3>Tu carrito está vacío</h3><p>Agrega galletas del menú o arma una caja a tu gusto.</p><a class="btn btn-primary" href="#menu" data-close-drawer>Ver el menú</a></div>`;
+      body.innerHTML = `<div class="empty"><svg viewBox="0 0 200 200" aria-hidden="true">${cookieInner(COOKIES[0])}</svg><h3>Tu carrito está vacío</h3><p>Agrega galletas del menú o arma una caja a tu gusto.</p><a class="btn btn-primary" href="index.html#menu" data-close-drawer>Ver el menú</a></div>`;
       foot.innerHTML = ''; foot.hidden = true; return;
     }
     foot.hidden = false;
@@ -337,59 +338,69 @@
   }
 
   /* ---------- Nosotros ---------- */
+  const fill = (sel, html) => { const el = $(sel); if (el) el.innerHTML = html; };
   function renderAbout() {
-    $('#timeline').innerHTML = HISTORY.map((h) => `<li class="tl"><span class="yr">${h.y}</span><h4>${esc(h.t)}</h4><p>${esc(h.d)}</p></li>`).join('');
-    $('#values').innerHTML = VALUES.map((v) => `<button class="val" type="button" aria-expanded="false"><h4>${v.t}</h4><p>${v.d}</p></button>`).join('');
-    $('#goals').innerHTML = GOALS.map((g) => `<div class="goal"><strong data-count="${g.n}">0</strong><span>${g.l}</span></div>`).join('');
-    $('#quality').innerHTML = QUALITY.map((q) => `<button class="flip" type="button"><div class="flip-in"><div class="flip-f"><h3>${q.t}</h3><span>Toca para leer más</span></div><div class="flip-b">${q.d}</div></div></button>`).join('');
-    $('#storageList').innerHTML = STORAGE_TIPS.map((t) => `<li>${t}</li>`).join('');
+    fill('#timeline', HISTORY.map((h) => `<li class="tl"><span class="yr">${h.y}</span><h4>${esc(h.t)}</h4><p>${esc(h.d)}</p></li>`).join(''));
+    fill('#values', VALUES.map((v) => `<button class="val" type="button" aria-expanded="false"><h4>${v.t}</h4><p>${v.d}</p></button>`).join(''));
+    fill('#goals', GOALS.map((g) => `<div class="goal"><strong data-count="${g.n}">0</strong><span>${g.l}</span></div>`).join(''));
+    fill('#quality', QUALITY.map((q) => `<button class="flip" type="button"><div class="flip-in"><div class="flip-f"><h3>${q.t}</h3><span>Toca para leer más</span></div><div class="flip-b">${q.d}</div></div></button>`).join(''));
+    fill('#storageList', STORAGE_TIPS.map((t) => `<li>${t}</li>`).join(''));
   }
 
   function renderSteps() {
     const cols = ['#FFE6A0', '#F9C4CC', '#E9E0FA', '#CFEBDC'];
-    $('#steps').innerHTML = PROCESS.map((s, i) => `<article class="step" style="--c:${cols[i % 4]}"><span class="n">${i + 1}</span><div class="ico">${ICONS[s.icon]}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="chips">${s.chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div></article>`).join('');
+    fill('#steps', PROCESS.map((s, i) => `<article class="step" style="--c:${cols[i % 4]}"><span class="n">${i + 1}</span><div class="ico ic-${s.icon}">${ICONS[s.icon]}</div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="chips">${s.chips.map((c) => `<span>${esc(c)}</span>`).join('')}</div></article>`).join(''));
   }
   function renderSourcing() {
-    $('#sourcing').innerHTML = SOURCING.map((s) => `<article class="src tilt"><span class="km">${/\d/.test(s.km) ? s.km + ' km' : s.km}</span><div class="sw" style="--c:${s.color}"></div><h3>${esc(s.name)}</h3><div class="from">${esc(s.from)}</div><p>${esc(s.why)}</p></article>`).join('');
+    const box = $('#sourcing'); if (!box) return;
+    box.innerHTML = SOURCING.map((x) => `<details class="src tilt" open><summary><span class="sw" style="--c:${x.color}"></span><span class="src-t"><h3>${esc(x.name)}</h3><span class="from">${esc(x.from)}</span></span><span class="km">${/\d/.test(x.km) ? x.km + ' km' : x.km}</span></summary><p>${esc(x.why)}</p></details>`).join('');
+    // en celular cada ingrediente es un desplegable; en pantallas grandes todo queda abierto
+    const mq = window.matchMedia('(max-width: 700px)');
+    const sync = () => $$('.src', box).forEach((d) => { d.open = !mq.matches; });
+    sync(); (mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync));
+    box.addEventListener('click', (e) => { const sm = e.target.closest('summary'); if (sm && !mq.matches) e.preventDefault(); });
   }
 
   /* ---------- Entregas y mapa ---------- */
   function renderZones() {
-    $('#zones').innerHTML = ZONES.map((z) => `<button class="zone" role="radio" data-zone="${z.id}" aria-checked="${z.id === ship.zone}"><h3>${esc(z.label)}</h3><span class="cost">${z.cost ? money(z.cost) : 'Gratis'}</span><p>${esc(z.note)}</p><span class="time">${esc(z.time)}</span></button>`).join('');
+    const box = $('#zones'); if (!box) return;
+    box.innerHTML = ZONES.map((z) => `<button class="zone" role="radio" data-zone="${z.id}" aria-checked="${z.id === ship.zone}"><h3>${esc(z.label)}</h3><span class="cost">${z.cost ? money(z.cost) : 'Gratis'}</span><p>${esc(z.note)}</p><span class="time">${esc(z.time)}</span></button>`).join('');
   }
   function renderMap() {
-    const hub = MAP_NODES[0]; const col = { local: '#6F403B', bajio: '#6F403B', centro: '#6F403B', nacional: '#6F403B' };
+    const box = $('#map'); if (!box) return;
+    const hub = MAP_NODES[0];
     let s = `<svg viewBox="0 0 640 440" role="img" aria-label="Mapa de entregas desde Querétaro"><rect width="640" height="440" rx="22" fill="#FDEDE4"/>`;
-    [70, 130, 190, 260].forEach((r, i) => { s += `<circle class="ring" cx="${hub.x}" cy="${hub.y}" r="${r}"/>`; });
-    s += `<text x="${hub.x + 74}" y="${hub.y - 58}" font-family="Fredoka" font-size="11" fill="#b98c85">1 h</text><text x="${hub.x + 134}" y="${hub.y - 118}" font-family="Fredoka" font-size="11" fill="#b98c85">3 h</text><text x="${hub.x + 194}" y="${hub.y - 178}" font-family="Fredoka" font-size="11" fill="#b98c85">5 h</text>`;
+    [{ r: 120, l: '30 min' }, { r: 235, l: '1 h' }].forEach((o) => { s += `<circle class="ring" cx="${hub.x}" cy="${hub.y}" r="${o.r}"/>`; });
+    s += `<text x="${hub.x + 84}" y="${hub.y - 90}" font-family="Fredoka" font-size="11" fill="#b98c85">30 min</text><text x="${hub.x + 166}" y="${hub.y - 168}" font-family="Fredoka" font-size="11" fill="#b98c85">1 h</text>`;
     MAP_NODES.slice(1).forEach((n) => { s += `<path class="route" d="M${hub.x} ${hub.y}L${n.x} ${n.y}"/>`; });
     MAP_NODES.forEach((n) => {
       s += `<g class="node ${n.hub ? 'hub' : ''}" data-zone="${n.zone}" data-name="${esc(n.name)}" tabindex="0" role="button" aria-label="${esc(n.name)}">`;
       if (n.hub) s += `<circle class="pulse" cx="${n.x}" cy="${n.y}" r="14"/>`;
       s += `<circle class="dot" cx="${n.x}" cy="${n.y}" r="${n.hub ? 13 : 8}"/>`;
-      if (n.hub) s += `<path d="M${n.x} ${n.y + 5}c-9-6-12-11-8-14 3-2 6 0 8 3 2-3 5-5 8-3 4 3 1 8-8 14z" fill="#FDEDE4"/><text x="${n.x}" y="${n.y - 24}" text-anchor="middle">Sucursal Obrador · Querétaro</text>`;
+      if (n.hub) s += `<path d="M${n.x} ${n.y + 5}c-9-6-12-11-8-14 3-2 6 0 8 3 2-3 5-5 8-3 4 3 1 8-8 14z" fill="#FDEDE4"/><text x="${n.x}" y="${n.y - 24}" text-anchor="middle">Sucursal Álamos · Querétaro</text>`;
       else s += `<text x="${n.x}" y="${n.y - 14}" text-anchor="middle">${esc(n.name)}</text><text class="t" x="${n.x}" y="${n.y + 24}" text-anchor="middle">${n.t}</text>`;
       s += '</g>';
     });
-    $('#map').innerHTML = s + '</svg>';
+    box.innerHTML = s + '</svg>';
     markMap();
   }
   function markMap() {
     $$('#map .node').forEach((n) => { const on = n.dataset.zone === ship.zone; n.classList.toggle('on', on); n.classList.toggle('dim', ship.zone !== 'pickup' && !on && !n.classList.contains('hub')); });
   }
   function setZone(id) {
-    ship.zone = id; renderZones(); markMap(); renderCart();
-    const z = ZONES.find((x) => x.id === id);
-    $('#mapHint').textContent = id === 'pickup' ? 'Recoges en la sucursal Obrador, en Querétaro.' : `${z.label}: ${z.cost ? money(z.cost) : 'gratis'} · ${z.time}`;
+    ship.zone = id; try { localStorage.setItem('cd-zone', id); } catch (e) { /* sin almacenamiento */ }
+    renderZones(); markMap(); renderCart();
+    const z = ZONES.find((x) => x.id === id); const hint = $('#mapHint');
+    if (hint) hint.textContent = id === 'pickup' ? 'Recoges en la Sucursal Álamos, en Querétaro.' : `${z.label}: ${z.cost ? money(z.cost) : 'gratis'} · ${z.time}`;
   }
 
   function renderFaq() {
-    $('#faq').innerHTML = FAQ.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+    fill('#faq', FAQ.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join(''));
   }
 
   /* ---------- Cuadro de información sobre imágenes ---------- */
-  const pop = $('#pop'); let popBtn = null;
-  function closePop() { pop.hidden = true; if (popBtn) popBtn.setAttribute('aria-expanded', 'false'); popBtn = null; }
+  let pop = null; let popBtn = null;
+  function closePop() { if (!pop) return; pop.hidden = true; if (popBtn) popBtn.setAttribute('aria-expanded', 'false'); popBtn = null; }
   function initFigure(fig, spots) {
     // la máscara festoneada va en un contenedor para que los puntos no se recorten
     if (fig.classList.contains('scallop')) {
@@ -426,7 +437,7 @@
 
   function dateOptions() {
     const z = ship.zone; const d = new Date(); const h = d.getHours();
-    let off = z === 'local' ? (h < 14 ? 0 : 1) : z === 'pickup' ? (h < 17 ? 0 : 1) : z === 'bajio' ? 1 : z === 'centro' ? 2 : 3;
+    let off = z === 'local' ? (h < 14 ? 0 : 1) : z === 'pickup' ? (h < 17 ? 0 : 1) : z === 'municipios' ? (h < 12 ? 0 : 1) : 1;
     const out = []; const cur = new Date(d); cur.setDate(cur.getDate() + off);
     while (out.length < 5) { if (cur.getDay() !== 0) out.push(new Date(cur)); cur.setDate(cur.getDate() + 1); }
     return out.map((x) => ({ v: x.toISOString().slice(0, 10), l: x.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }) }));
@@ -456,7 +467,7 @@
             <label class="field"><span>Calle y número</span><input id="f-street" value="${esc(form.street)}" autocomplete="off"><span class="msg"></span></label>
             <div class="row2"><label class="field"><span>Colonia</span><input id="f-colony" value="${esc(form.colony)}" autocomplete="off"><span class="msg"></span></label><label class="field"><span>Código postal</span><input id="f-zip" inputmode="numeric" maxlength="5" value="${esc(form.zip)}" autocomplete="off"><span class="msg"></span></label></div>
             <label class="field"><span>Referencias (opcional)</span><input id="f-ref" value="${esc(form.ref)}" autocomplete="off"></label>`
-          : `<div class="notice"><b>Sucursal Obrador</b><br>Colonia Obrador, Querétaro, Qro. Lunes a sábado, 10:00 a 19:00.</div>`}
+          : `<div class="notice"><b>Sucursal Álamos</b><br>Álamos 3ra Sección, Querétaro, Qro. Lunes a sábado, 10:00 a 19:00.</div>`}
           <div class="row2"><label class="field"><span>${delivery ? 'Fecha de entrega' : 'Fecha de recolección'}</span><select id="f-date">${opts.map((o) => `<option value="${o.v}" ${o.v === form.date ? 'selected' : ''}>${o.l}</option>`).join('')}</select></label>
           <label class="field"><span>Horario</span><select id="f-slot">${SLOTS.map((s) => `<option ${s === form.slot ? 'selected' : ''}>${s}</option>`).join('')}</select></label></div>
         </div>
@@ -547,7 +558,7 @@
     const rs = t.closest('[data-rmslot]'); if (rs) { const id = rs.dataset.rmslot; bitems[id]--; if (!bitems[id]) delete bitems[id]; renderBuilder(); return; }
     const npk = t.closest('[data-npick]'); if (npk) { renderNutriSection(npk.dataset.npick); return; }
     const zn = t.closest('.zone'); if (zn) { setZone(zn.dataset.zone); return; }
-    const node = t.closest('#map .node'); if (node) { const z = node.dataset.zone; setZone(z); $('#mapHint').textContent = `${node.dataset.name}: ${ZONES.find((x) => x.id === z).label} · ${money(ZONES.find((x) => x.id === z).cost)} · ${ZONES.find((x) => x.id === z).time}`; return; }
+    const node = t.closest('#map .node'); if (node) { const z = node.dataset.zone; setZone(z); const zz = ZONES.find((x) => x.id === z); $('#mapHint').textContent = `${node.dataset.name}: ${zz.label} · ${money(zz.cost)} · ${zz.time}`; return; }
     const val = t.closest('.val'); if (val) { const o = val.classList.toggle('open'); val.setAttribute('aria-expanded', o); return; }
     const fl = t.closest('.flip'); if (fl) { fl.classList.toggle('open'); return; }
     const lg = t.closest('[data-legal]'); if (lg) { openLegal(lg.dataset.legal); return; }
@@ -592,7 +603,6 @@
     if (e.key === 'Escape') { closePop(); if ($('#drawer').classList.contains('on')) closeDrawer(); if ($('#nav').classList.contains('open')) toggleNav(false); }
     if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('#map .node')) { e.preventDefault(); e.target.closest('#map .node').dispatchEvent(new MouseEvent('click', { bubbles: true })); }
   });
-  ['dlgNutri', 'dlgCheckout'].forEach((id) => $('#' + id).addEventListener('close', () => { clearInterval(ckTimer); }));
 
   /* Inclinación + brillo en tarjetas */
   if (canHover && !reduceMotion) {
@@ -611,7 +621,8 @@
 
   /* ---------- Sección de nutrición ---------- */
   function renderNutriSection(id) {
-    const c = byId(id) || CATALOG[0]; const pick = $('#nutriPick');
+    const pick = $('#nutriPick'); if (!pick) return;
+    const c = byId(id) || CATALOG[0];
     if (!pick.children.length) pick.innerHTML = CATALOG.map((x) => `<button class="chip" role="tab" data-npick="${x.id}" aria-selected="false">${esc(x.name)}</button>`).join('');
     $$('.chip', pick).forEach((b) => b.setAttribute('aria-selected', b.dataset.npick === c.id));
     const sel = $(`.chip[data-npick="${c.id}"]`, pick);
@@ -619,47 +630,65 @@
     $('#nutriStage').outerHTML = nutriHTML(c, false).replace('class="nutri-stage"', 'class="nutri-stage" id="nutriStage"');
   }
   function initPickArrows() {
-    const pick = $('#nutriPick'); const prev = $('#pickPrev'); const next = $('#pickNext');
+    const pick = $('#nutriPick'); const prev = $('#pickPrev'); const next = $('#pickNext'); if (!pick) return;
     const upd = () => { prev.disabled = pick.scrollLeft < 4; next.disabled = pick.scrollLeft > pick.scrollWidth - pick.clientWidth - 4; };
     const go = (d) => pick.scrollBy({ left: d * pick.clientWidth * 0.7, behavior: reduceMotion ? 'auto' : 'smooth' });
     prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
     pick.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
   }
 
-  /* ---------- Hero ---------- */
-  function initHero() {
-    // letras que suben una por una (momento de entrada) y rebotan al pasar el cursor
-    const h1 = $('.hero h1'); let i = 0;
-    const split = (node) => {
-      Array.from(node.childNodes).forEach((n) => {
-        if (n.nodeType !== 3) return;
-        const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach((tok) => {
-          if (!tok) return;
-          if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(' ')); return; }
-          const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
-          Array.from(tok).forEach((ch) => { const l = document.createElement('span'); l.className = 'l'; l.textContent = ch; l.style.setProperty('--i', i++); w.appendChild(l); });
-          frag.appendChild(w);
-        });
-        n.replaceWith(frag);
+  /* ---------- Letras que suben una por una ---------- */
+  function splitLetters(h1) {
+    let i = 0;
+    Array.from(h1.childNodes).forEach((n) => {
+      if (n.nodeType !== 3) return;
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((tok) => {
+        if (!tok) return;
+        if (/^\s+$/.test(tok)) { frag.appendChild(document.createTextNode(' ')); return; }
+        const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+        Array.from(tok).forEach((ch) => { const l = document.createElement('span'); l.className = 'l'; l.textContent = ch; l.style.setProperty('--i', i++); w.appendChild(l); });
+        frag.appendChild(w);
       });
-    };
-    split(h1);
+      n.replaceWith(frag);
+    });
+  }
+
+  /* ---------- Portada (solo en inicio) ---------- */
+  function initHero() {
+    const hero = $('.hero'); if (!hero) return;
     // sabor de la semana
     $('#weeklyArt').innerHTML = cookieSVG(WEEK_COOKIE); $('#weeklyName').textContent = WEEK_COOKIE.name; $('#weeklyLeft').textContent = weeklyLeft();
     $('#weeklyChip').addEventListener('click', () => { const card = $(`.cc[data-id="${WEEK_COOKIE.id}"]`); $('#menu').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); setTimeout(() => card.classList.add('open'), 500); });
-    // flotantes
-    const fl = $$('.float'); const picks = ['choco-chips', 'strawberry-cheesecake', 'salted-caramel'];
-    fl.forEach((f, k) => { f.innerHTML = cookieSVG(byId(picks[k])); });
+    // galletas ilustradas que flotan alrededor de la foto
+    const fl = $$('.float'); const picks = ['choco-chips', 'strawberry-cheesecake', 'salted-caramel', 'pistache-dream', 'birthday-cake', 'red-velvet'];
+    fl.forEach((f, k) => { f.innerHTML = cookieSVG(byId(picks[k % picks.length])); });
     if (canHover && !reduceMotion) {
-      $('.hero').addEventListener('pointermove', (e) => {
+      hero.addEventListener('pointermove', (e) => {
         const r = e.currentTarget.getBoundingClientRect(); const mx = (e.clientX - r.left) / r.width - 0.5; const my = (e.clientY - r.top) / r.height - 0.5;
         fl.forEach((f) => { const d = +f.dataset.depth; f.style.transform = `translate(${(mx * d).toFixed(1)}px,${(my * d).toFixed(1)}px)`; });
       });
     }
-    // decoración de chispas fija
+    // órbita: galletitas y chispas que giran alrededor de la foto
+    const orbit = $('.orbit');
+    if (orbit) {
+      const cols = ['#F297AC', '#CDBBF3', '#BDE8D3', '#FFE6A0', '#6F403B'];
+      const minis = ['lemon-cookie', 'double-chocolate', 'dulce-de-leche'];
+      let h = ''; const N = 14;
+      for (let k = 0; k < N; k++) {
+        const a = (k / N) * Math.PI * 2; const x = 50 + Math.cos(a) * 50; const y = 50 + Math.sin(a) * 50;
+        if (k % 5 === 2) h += `<span class="orb orb-ck" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%">${cookieSVG(byId(minis[(k / 5) | 0]))}</span>`;
+        else h += `<span class="orb orb-sp" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--c:${cols[k % cols.length]};--r:${(k * 47) % 180}deg"></span>`;
+      }
+      orbit.innerHTML = h;
+    }
+    // chispas del fondo con movimiento suave
     const cols = ['#F297AC', '#CDBBF3', '#BDE8D3', '#FFE6A0'];
-    $('.hero-sprinkles').innerHTML = Array.from({ length: 22 }, (_, k) => { const R = rng(k * 97 + 13); return `<i style="left:${(R() * 100).toFixed(1)}%;top:${(R() * 100).toFixed(1)}%;background:${cols[k % 4]};transform:rotate(${(R() * 180) | 0}deg);animation:none;opacity:.7"></i>`; }).join('');
+    $('.hero-sprinkles').innerHTML = Array.from({ length: 24 }, (_, k) => { const R = rng(k * 97 + 13); return `<i style="left:${(R() * 100).toFixed(1)}%;top:${(R() * 100).toFixed(1)}%;background:${cols[k % 4]};--r:${(R() * 180) | 0}deg;animation-duration:${(5 + R() * 5).toFixed(1)}s;animation-delay:-${(R() * 8).toFixed(1)}s"></i>`; }).join('');
+  }
+  function initPageHero() {
+    $$('.pf[data-cookie]').forEach((f) => { f.innerHTML = cookieSVG(byId(f.dataset.cookie)); });
+    $$('.xc-art[data-cookie]').forEach((f) => { f.innerHTML = cookieSVG(byId(f.dataset.cookie)); });
   }
 
   /* ---------- Navegación ---------- */
@@ -669,21 +698,23 @@
   function initNav() {
     $('#burger').addEventListener('click', () => toggleNav(!$('#nav').classList.contains('open')));
     $$('#nav a').forEach((a) => a.addEventListener('click', () => toggleNav(false)));
-    const group = { personaliza: 'cajas', materia: 'ingredientes', calidad: 'ingredientes' };
-    const ids = ['menu', 'cajas', 'personaliza', 'nosotros', 'proceso', 'materia', 'ingredientes', 'calidad', 'entregas', 'contacto'];
-    const hdr = $('.site-header'); let tick = false;
+    const hdr = $('.site-header'); const page = document.body.dataset.page || 'inicio';
+    const ids = ['menu', 'cajas', 'personaliza'];
+    const group = { personaliza: 'cajas' };
+    let tick = false;
     const onScroll = () => {
       tick = false; hdr.classList.toggle('scrolled', window.scrollY > 10);
+      if (page !== 'inicio') return;
       let cur = '';
       ids.forEach((id) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 140) cur = group[id] || id; });
-      $$('#nav a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+      $$('#nav a[data-key]').forEach((a) => a.classList.toggle('active', a.dataset.key === cur));
     };
     window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true }); onScroll();
   }
 
   /* ---------- Carrusel de pasos ---------- */
   function initSteps() {
-    const st = $('#steps'); const bar = $('#stepsBar');
+    const st = $('#steps'); const bar = $('#stepsBar'); if (!st) return;
     const upd = () => { const max = st.scrollWidth - st.clientWidth; const p = max > 0 ? st.scrollLeft / max : 1; bar.style.width = (12 + p * 88) + '%'; };
     st.addEventListener('scroll', upd, { passive: true }); upd();
     const step = () => (st.querySelector('.step').offsetWidth + 22);
@@ -709,23 +740,31 @@
   }
 
   /* ---------- Arranque ---------- */
+  const has = (sel) => !!document.querySelector(sel);
   function init() {
+    pop = $('#pop');
+    ['dlgNutri', 'dlgCheckout'].forEach((id) => $('#' + id).addEventListener('close', () => { clearInterval(ckTimer); }));
     // marcadores de las figuras de relleno
     $$('.ph[data-art]').forEach((fig) => {
       const art = $('.ph-art', fig); const img = $('img', fig); const kind = fig.dataset.art;
       art.innerHTML = figureArt(kind) + (img ? `<span class="ph-name">${img.getAttribute('src')}</span>` : '');
     });
-    renderCatalog(); renderBoxes(); renderBuilder(); renderAbout(); renderSteps(); renderSourcing(); renderNutriSection(COOKIES[0].id); renderZones(); renderMap(); renderFaq(); renderCart();
-    initFigure($('#figAnat'), ANATOMY_SPOTS); initFigure($('#figPack'), PACK_SPOTS); initFigure($('#figShop'), SHOP_SPOTS);
-    initHero(); initNav(); initSteps(); initCounters(); initPickArrows();
-    $('#contactForm').addEventListener('submit', (e) => { e.preventDefault(); e.target.reset(); toast('Mensaje enviado (simulado). ¡Gracias!'); });
-    $('#boxAdd').addEventListener('click', (e) => {
-      const items = Object.entries(bitems).map(([id, qty]) => ({ id, qty })); addBox(bsize, items, $('#boxNote').value.trim(), e.currentTarget);
-      bitems = {}; $('#boxNote').value = ''; renderBuilder();
-    });
-    $('#boxClear').addEventListener('click', () => { bitems = {}; renderBuilder(); });
-    $('#boxRandom').addEventListener('click', () => { let guard = 60; while (bcount() < bsize && guard--) { const c = CATALOG[Math.floor(Math.random() * CATALOG.length)]; bitems[c.id] = (bitems[c.id] || 0) + 1; } renderBuilder(); });
-    // reinicia la animación de entrada si se vuelve a cargar con caché
+    if (has('#catalog')) renderCatalog();
+    if (has('#boxes')) renderBoxes();
+    if (has('#picker')) renderBuilder();
+    renderAbout(); renderSteps(); renderSourcing(); renderNutriSection(COOKIES[0].id); renderZones(); renderMap(); renderFaq(); renderCart();
+    [['#figAnat', ANATOMY_SPOTS], ['#figPack', PACK_SPOTS], ['#figShop', SHOP_SPOTS]].forEach(([sel, spots]) => { const f = $(sel); if (f) initFigure(f, spots); });
+    $$('h1.wob').forEach(splitLetters);
+    initHero(); initPageHero(); initNav(); initSteps(); initCounters(); initPickArrows();
+    const cf = $('#contactForm'); if (cf) cf.addEventListener('submit', (e) => { e.preventDefault(); e.target.reset(); toast('Mensaje enviado. ¡Gracias!'); });
+    if (has('#boxAdd')) {
+      $('#boxAdd').addEventListener('click', (e) => {
+        const items = Object.entries(bitems).map(([id, qty]) => ({ id, qty })); addBox(bsize, items, $('#boxNote').value.trim(), e.currentTarget);
+        bitems = {}; $('#boxNote').value = ''; renderBuilder();
+      });
+      $('#boxClear').addEventListener('click', () => { bitems = {}; renderBuilder(); });
+      $('#boxRandom').addEventListener('click', () => { let guard = 60; while (bcount() < bsize && guard--) { const c = CATALOG[Math.floor(Math.random() * CATALOG.length)]; bitems[c.id] = (bitems[c.id] || 0) + 1; } renderBuilder(); });
+    }
     setInterval(() => { const el = $('#weeklyLeft'); if (el) el.textContent = weeklyLeft(); }, 60000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

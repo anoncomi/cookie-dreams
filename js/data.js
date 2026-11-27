@@ -88,13 +88,12 @@ const BOXES = [
   { size: 12, name: 'Party Box', price: 520, desc: '12 galletas a elegir. Cumpleaños, juntas, reuniones.', color: '#BDE8D3' }
 ];
 
-/* Zonas de entrega */
+/* Zonas de entrega: solo Querétaro y ciudades a menos de 1 hora */
 const ZONES = [
-  { id: 'pickup', label: 'Recolección en sucursal Obrador', cost: 0, time: 'Listo en 2 h', cities: [], note: 'Sin costo. Avisamos por WhatsApp cuando tu caja salga del horno.' },
-  { id: 'local', label: 'Querétaro y zona metropolitana', cost: 49, time: 'Mismo día · 2 a 4 h', cities: ['Querétaro', 'El Marqués', 'Corregidora'], free: 450, note: 'Envío gratis desde $450.' },
-  { id: 'bajio', label: 'Bajío y San Luis Potosí', cost: 89, time: 'Siguiente día', cities: ['Celaya', 'León', 'San Luis Potosí'], note: 'Salida por la mañana con caja térmica.' },
-  { id: 'centro', label: 'Centro del país', cost: 99, time: '24 a 48 h', cities: ['CDMX', 'Pachuca'], note: 'Cobertura en CDMX y área conurbada.' },
-  { id: 'nacional', label: 'Occidente', cost: 149, time: '48 a 72 h', cities: ['Guadalajara', 'Morelia'], note: 'Empaque reforzado y hielo gel.' }
+  { id: 'pickup', label: 'Recolección en Sucursal Álamos', cost: 0, time: 'Listo en 2 h', cities: [], note: 'Sin costo. Avisamos por WhatsApp cuando tu caja salga del horno.' },
+  { id: 'local', label: 'Querétaro capital', cost: 49, time: 'Mismo día · 2 a 4 h', cities: ['Querétaro'], free: 450, note: 'Envío gratis desde $450.' },
+  { id: 'municipios', label: 'Otros municipios de Querétaro', cost: 89, time: 'Mismo día o siguiente', cities: ['Corregidora', 'El Marqués', 'San Juan del Río'], note: 'Corregidora, El Marqués y San Juan del Río. Pedidos antes de las 12:00 salen el mismo día.' },
+  { id: 'cercanas', label: 'Ciudades a menos de 1 hora', cost: 129, time: 'Siguiente día', cities: ['Celaya'], note: 'Celaya. Salida por la mañana con caja térmica.' }
 ];
 
 const SLOTS = ['10:00 – 12:00', '12:00 – 14:00', '14:00 – 16:00', '16:00 – 18:00'];
@@ -103,14 +102,11 @@ const PROMO = { code: 'DULCE10', pct: 10, label: 'Primera compra: 10 % de descue
 
 /* Mapa estilizado (coordenadas en un lienzo 640×440) */
 const MAP_NODES = [
-  { name: 'Querétaro', x: 320, y: 230, zone: 'local', hub: true },
-  { name: 'Celaya', x: 250, y: 288, zone: 'bajio', t: '1 h' },
-  { name: 'León', x: 196, y: 168, zone: 'bajio', t: '2 h' },
-  { name: 'San Luis Potosí', x: 366, y: 96, zone: 'bajio', t: '2.5 h' },
-  { name: 'CDMX', x: 392, y: 328, zone: 'centro', t: '3 h' },
-  { name: 'Pachuca', x: 442, y: 262, zone: 'centro', t: '3 h' },
-  { name: 'Morelia', x: 240, y: 346, zone: 'nacional', t: '4 h' },
-  { name: 'Guadalajara', x: 104, y: 262, zone: 'nacional', t: '5 h' }
+  { name: 'Querétaro', x: 330, y: 205, zone: 'local', hub: true },
+  { name: 'Corregidora', x: 292, y: 292, zone: 'municipios', t: '20 min' },
+  { name: 'El Marqués', x: 452, y: 160, zone: 'municipios', t: '25 min' },
+  { name: 'San Juan del Río', x: 476, y: 332, zone: 'municipios', t: '45 min' },
+  { name: 'Celaya', x: 112, y: 300, zone: 'cercanas', t: '55 min' }
 ];
 
 const SOURCING = [
@@ -141,7 +137,7 @@ const PROCESS = [
 const HISTORY = [
   { y: '2024', t: 'Nace la idea', d: 'Una pregunta sencilla: ¿por qué casi nadie vende galletas grandes, rellenas y con sabores originales en México?' },
   { y: '2025', t: '40 recetas, 12 favoritas', d: 'Probamos decenas de masas. Nos quedamos con las doce que la gente pedía repetir.' },
-  { y: '2025', t: 'Abre la sucursal Obrador', d: 'Un espacio pequeño en la colonia Obrador, en Querétaro, con horno de convección y lotes chicos, para hornear con cuidado.' },
+  { y: '2025', t: 'Abre la Sucursal Álamos', d: 'Un espacio pequeño en Álamos 3ra Sección, en Querétaro, con horno de convección y lotes chicos, para hornear con cuidado.' },
   { y: '2026', t: 'Abre la tienda en línea', d: 'Cualquiera elige sus sabores, arma su caja y recibe o recoge. Cada semana, un sabor nuevo.' }
 ];
 
@@ -201,7 +197,7 @@ const SHOP_SPOTS = [
 ];
 
 const FAQ = [
-  { q: '¿Con cuánta anticipación debo pedir?', a: 'Para Querétaro, pide antes de las 14:00 y recibes el mismo día. Para otras ciudades, pide con 24 a 72 horas, según la zona.' },
+  { q: '¿Con cuánta anticipación debo pedir?', a: 'En Querétaro capital, pide antes de las 14:00 y recibes el mismo día. En otros municipios, antes de las 12:00. Para Celaya y ciudades a menos de una hora, pide con un día de anticipación.' },
   { q: '¿Puedo combinar sabores en una caja?', a: 'Sí. En "Personaliza tu caja" eliges cualquier mezcla, incluso repetir sabores.' },
   { q: '¿Tienen opciones sin gluten o sin huevo?', a: 'Todavía no. Nuestra cocina maneja trigo, leche, huevo, soya y frutos secos, así que no podemos prometer ausencia de alérgenos.' },
   { q: '¿Cuánto duran las galletas?', a: 'Entre 2 y 3 días, según el sabor. Cada etiqueta indica la fecha de consumo preferente.' },
@@ -257,7 +253,7 @@ const LEGAL = {
   envios: { t: 'Envíos y devoluciones', p: [
     'Última actualización: noviembre de 2026.',
     '## Cobertura y costos',
-    'Querétaro y zona metropolitana: $49, entrega el mismo día en 2 a 4 horas (gratis desde $450). Bajío y San Luis Potosí: $89, al siguiente día. Centro del país: $99, en 24 a 48 horas. Occidente: $149, en 48 a 72 horas. Recolección en sucursal Obrador: sin costo.',
+    'Entregamos en Querétaro capital ($49, el mismo día en 2 a 4 horas, gratis desde $450), en otros municipios de Querétaro como Corregidora, El Marqués y San Juan del Río ($89, el mismo día o el siguiente) y en ciudades a menos de una hora, como Celaya ($129, al siguiente día). Recolección en Sucursal Álamos: sin costo.',
     '## Horarios',
     'Entregamos de lunes a sábado en ventanas de 2 horas que eliges al pagar. Para entrega el mismo día en Querétaro, haz tu pedido antes de las 14:00.',
     '## Al recibir tu pedido',
